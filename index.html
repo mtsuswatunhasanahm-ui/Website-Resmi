@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTS Uswatun Hasanah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4fff6;
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 122, 53, .95);
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            background: white;
+            color: #0b7a35;
+        }
+
+        /* MOBILE */
+        @media(max-width:992px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                background: white;
+                width: 220px;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li a {
+                display: block;
+                color: #0b7a35;
+            }
+        }
+
+        /* HERO - YANG SUDAH DIPERBAIKI */
+        .hero-slider {
+            margin-top: 70px;
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            max-height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 20px;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .slide h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .slide p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #19b14b;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: #0b7a35;
+        }
+
+        /* SLIDER */
+        .prev,
+        .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, .3);
+            color: white;
+            border: none;
+            font-size: 28px;
+            padding: 12px 18px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            opacity: .5;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            opacity: 1;
+            background: #19b14b;
+        }
+
+        /* UMUM */
+        section {
+            padding: 80px 30px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 34px;
+            color: #0b7a35;
+            margin-bottom: 35px;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card i {
+            font-size: 35px;
+            color: #19b14b;
+            margin-bottom: 15px;
+        }
+
+        /* KEPSEK */
+        .kepsek-box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            text-align: center;
+        }
+
+        .kepsek-box img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #19b14b;
+            margin-bottom: 18px;
+        }
+
+        /* GURU */
+        .guru-wrapper {
+            overflow-x: auto;
+        }
+
+        .staff-grid {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+        }
+
+        .staff-card {
+            min-width: 220px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .staff-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #19b14b;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #063d1c;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .copy {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .15);
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+            .slide h1 {
+                font-size: 34px;
+            }
+
+            .slide p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 65px 18px;
+            }
+
+            .staff-card {
+                min-width: 180px;
+            }
+
+            .hero-slider {
+                aspect-ratio: 4 / 5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">MTS Uswatun Hasanah</div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-ellipsis-v"></i>
+        </div>
+
+        <nav id="navbar">
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#kepsek">Kepsek</a></li>
+                <li><a href="#guru">Guru</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-slider" id="home">
+
+        <div class="slide active" style="background-image:url('uswah4.jpeg')">
+            <div class="slide-content">
+                <h1>Selamat Datang</h1>
+                <p>Website Resmi MTS Uswatun Hasanah</p>
+                <a href="#profil" class="hero-btn">Lihat Profil</a>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image:url('uswah2.jpeg')">
+            <div class="slide-content">
+                <h1>Pendidikan Berkualitas</h1>
+                <p>Mencetak generasi islami dan berprestasi</p>
+                <a href="#guru" class="hero-btn">Lihat Guru</a>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image:url('uswah.jpeg')">
+            <div class="slide-content">
+                <h1>SPMB 2026 Dibuka</h1>
+                <p>Ayo daftar sekarang juga</p>
+                <a href="#profil" class="hero-btn">Info SPMB</a>
+            </div>
+        </div>
+
+        <button class="prev" onclick="changeSlide(-1)">❮</button>
+        <button class="next" onclick="changeSlide(1)">❯</button>
+
+        <div class="dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profil">
+        <h2 class="title">Profil Sekolah</h2>
+
+        <div class="grid">
+            <div class="card"><i class="fas fa-eye"></i>
+                <h3>Visi</h3>
+                <p>Menjadi sekolah unggulan islami.</p>
+            </div>
+            <div class="card"><i class="fas fa-school"></i>
+                <h3>Fasilitas</h3>
+                <p>Lab komputer, perpustakaan, mushola.</p>
+            </div>
+            <div class="card"><i class="fas fa-user-graduate"></i>
+                <h3>SPMB 2026</h3>
+                <p>Pendaftaran siswa baru telah dibuka.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:35px;">
+            <h3 style="text-align:center;color:#0b7a35;font-size:28px;margin-bottom:25px;">Daftar Kegiatan Sekolah</h3>
+
+            <div class="grid">
+                <div class="card"><i class="fas fa-book-open"></i>
+                    <h3>Kegiatan Belajar</h3>
+                    <p>Pembelajaran aktif dan kreatif setiap hari.</p>
+                </div>
+                <div class="card"><i class="fas fa-mosque"></i>
+                    <h3>Sholat Berjamaah</h3>
+                    <p>Kegiatan ibadah rutin seluruh siswa.</p>
+                </div>
+                <div class="card"><i class="fas fa-flag"></i>
+                    <h3>Upacara Bendera</h3>
+                    <p>Setiap hari Senin pagi.</p>
+                </div>
+                <div class="card"><i class="fas fa-futbol"></i>
+                    <h3>Ekstrakurikuler</h3>
+                    <p>Pramuka, futsal, hadroh, paskibra.</p>
+                </div>
+                <div class="card"><i class="fas fa-trophy"></i>
+                    <h3>Lomba Prestasi</h3>
+                    <p>Akademik dan non akademik.</p>
+                </div>
+                <div class="card"><i class="fas fa-tree"></i>
+                    <h3>Jumat Bersih</h3>
+                    <p>Menjaga lingkungan sekolah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEPSEK -->
+    <section id="kepsek">
+        <h2 class="title">Kepala Sekolah</h2>
+
+        <div class="kepsek-box">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg">
+            <h3 style="color:#0b7a35;">Drs. Ahmad Fauzi, M.Pd</h3>
+            <p>Kepala Sekolah MTS Uswatun Hasanah yang berkomitmen mewujudkan pendidikan islami dan berprestasi.</p>
+        </div>
+    </section>
+
+    <!-- GURU -->
+    <section id="guru">
+        <h2 class="title">Data Guru (32 Orang)</h2>
+
+        <div class="guru-wrapper">
+            <div class="staff-grid" id="guruList"></div>
+        </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri">
+        <h2 class="title">Galeri Sekolah & Ekskul</h2>
+
+        <div class="grid">
+            <div class="card"><img
+                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80">
+                <h3>Ekskul Pramuka</h3>
+            </div>
+            <div class="card"><img src="https://images
